@@ -1,13 +1,13 @@
-//Written by @joseCao5
+//Written by @mixfuckedup
 //Chord generator over LFPulse wave
-//Part of CaosPercLib v1.2.3
+//Part of CaosPercLib v1.3.0
 CaosChords : CaosEnv  {
 
 	*new {
 		^super.new;
 	}
 
-	*ar {|chord = 'Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,gate=1,amp=0.5,pan=0,doneAction=2|
+	*ar {|chord = 'Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,gate=1,amp=0.25,pan=0,doneAction=2|
 		var sig,env;
 
 		sig = this.signal(chord,note,iphase,width,cutf,rq,amp);
@@ -17,7 +17,7 @@ CaosChords : CaosEnv  {
 
 	}
 
-	ar {|chord = 'Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,gate=1,amp=0.5,pan=0,doneAction=2|
+	ar {|chord = 'Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,gate=1,amp=0.25,pan=0,doneAction=2|
 		var sig,env;
 		sig = this.signal(chord,note,iphase,width,cutf,rq,amp);
 		env=this.envKR(att,rel,gate,doneAction);
@@ -26,7 +26,7 @@ CaosChords : CaosEnv  {
 
 	}
 
-	*robot{|chord='Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,amp=0.5,pan=0,t=1,tp=0,doneAction=0|
+	*robot{|chord='Mmaj7',att=0.05,rel=1,note=60,iphase=0.025,width=0.1,cutf=1200,rq=0.5,amp=0.25,pan=0,t=1,tp=0,doneAction=0|
 		var sig,env;
 
 		sig = this.signal(chord,note,iphase,width,cutf,rq,amp);

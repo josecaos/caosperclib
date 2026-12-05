@@ -1,6 +1,6 @@
 //written by @mixfuckedup
 //simple hihats
-//Part of CaosPercLib v1.2.8
+//Part of CaosPercLib v1.3.0
 CaosHats : CaosEnv {
 
 	*new {
@@ -9,7 +9,7 @@ CaosHats : CaosEnv {
 
 	}
 
-	*ar {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,gate=1,amp1=0.95,amp2=0.9,pan=0,doneAction=2|
+	*ar {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,gate=1,amp1=4.93,amp2=4.67,pan=0,doneAction=2|
 		var hats,env;
 
 		hats = this.signal(highcutfreq,rq,amp1,amp2);
@@ -20,7 +20,7 @@ CaosHats : CaosEnv {
 
 	}
 
-	ar {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,gate=1,amp1=0.95,amp2=0.9,pan=0,doneAction=2|
+	ar {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,gate=1,amp1=4.93,amp2=4.67,pan=0,doneAction=2|
 		var hats,env;
 
 		hats = this.signal(highcutfreq,rq,amp1,amp2);
@@ -31,7 +31,7 @@ CaosHats : CaosEnv {
 
 	}
 
-	*robot {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,amp1=1,amp2=1,t=1,tp=0,pan=0,doneAction=0|
+	*robot {|att=0.01,rel=0.15,highcutfreq=10000,rq=0.5,amp1=4.9285,amp2=4.67,t=1,tp=0,pan=0,doneAction=0|
 		var hats,env;
 
 		hats = this.signal(highcutfreq,rq,amp1,amp2);

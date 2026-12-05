@@ -1,15 +1,18 @@
-# CaosPercLib v1.2.8
+# CaosPercLib v1.3.0
 
 ### TODOs:
-- CaosKick2: Do along with CaosBox updates:
-    - Reorder arguments for semantic consistency
-        - Amps must be together
-        - amp argument must be amp1
-        - Oscillator type must not be last
 - Update CaosKick and CaosKick2 Documentation
+- Create documentation for all other classes
 ---
 
 ### Changelog   
+
+- ## v1.3.0
+    - Timbre amplitude calibration
+        - Normalize amplitude values for all classes
+        - New Class CaosAmpCalibrator
+            - Controls the amplitude of any signal to a nominal level
+            - 1 as nominal amp level
 
 - ## v1.2.8
     - Bigfixes:

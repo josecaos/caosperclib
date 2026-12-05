@@ -1,4 +1,4 @@
-# CaosPercLib v1.2.7
+# CaosPercLib v1.3.0
 
 ### CaosPercLib is a Collection of percussion Classes for SuperCollider.
 

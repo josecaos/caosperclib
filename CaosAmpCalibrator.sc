@@ -1,0 +1,54 @@
+//written by @mixfuckedup
+// Calibration data for CaosPercLib instruments
+//Part of CaosPercLib v1.3.0
+
+CaosAmpCalibrator {
+
+	classvar <data;
+
+	*initClass {
+		data = (
+			CaosKick: (cal: 0.737, trim: 1.0),
+			CaosKick2: (cal: 0.71, trim: 1.0),
+			CaosSnare: (cal: 1.96, trim: 1.46),
+			CaosSnare2: (cal: 0.50, trim: 1.0),
+			CaosHats: (cal: 4.93, trim: 1.66),
+			CaosHats2: (cal: 3.14, trim: 1.0),
+			CaosBass: (cal: 0.88, trim: 1.0),
+			CaosBass2: (cal: 1.043, trim: 1.0),
+			CaosPad: (cal: 1.0, trim: 1.0),
+			CaosPad2: (cal: 17.3, trim: 1.0),
+			CaosChords: (cal: 0.25, trim: 1.0),
+			CaosGuitChords: (cal: 0.45, trim: 1.0)
+		);
+	}
+
+	*entry {|class|
+		var key;
+		key = if(class.isKindOf(Symbol), { class }, { class.name.asSymbol });
+		^data[key] ? (cal: 1.0, trim: 1.0)
+	}
+
+	*cal {|class|
+		^this.entry(class)[\cal]
+	}
+
+	*trim {|class|
+		^this.entry(class)[\trim]
+	}
+
+	*robotTrim {|class|
+		^this.entry(class)[\robotTrim] ? this.trim(class)
+	}
+
+	*amp {|class, amp|
+		^amp * this.cal(class)
+	}
+
+	*amps {|class, amp1, amp2|
+		var cal;
+		cal = this.cal(class);
+		^[amp1 * cal, amp2 * cal]
+	}
+
+}

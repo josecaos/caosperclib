@@ -1,6 +1,6 @@
 //written by @mixfuckedup
 //kick with two amps mix + Oscillator type selection
-//Part of CaosPercLib v1.2.7
+//Part of CaosPercLib v1.3.0
 
 CaosKick2 : CaosEnv {
  
@@ -10,7 +10,7 @@ CaosKick2 : CaosEnv {
 
 	}
 
-	*ar {|att=0.01,rel=0.5,modFreq=1,modbw=0.1,bw=0.1,freq1=60,freq2=60,lowcutfreq=40,gate=1,amp=1,pan=0,doneAction=2,amp2=0.75,oscType="Pulse"|
+	*ar {|att=0.01,rel=0.5,modFreq=1,modbw=0.1,bw=0.1,freq1=60,freq2=60,lowcutfreq=40,gate=1,amp=0.71,pan=0,doneAction=2,amp2=0.53,oscType="Pulse"|
 		var sig,env;
 
 		sig = this.signal(modFreq,modbw,bw,freq1,freq2,lowcutfreq,amp,amp2,oscType);
@@ -21,13 +21,13 @@ CaosKick2 : CaosEnv {
 
 	}
 
-	ar {|att=0.01,rel=0.25,modFreq=1,modbw=0.5,bw=0.5,freq1=60,freq2=60,lowcutfreq=40,gate=1,amp=1,pan=0,doneAction=2,amp2=0.75,oscType="Pulse"|
+	ar {|att=0.01,rel=0.25,modFreq=1,modbw=0.5,bw=0.5,freq1=60,freq2=60,lowcutfreq=40,gate=1,amp=0.71,pan=0,doneAction=2,amp2=0.53,oscType="Pulse"|
 		
 		^this.class.ar(att,rel,modFreq,modbw,bw,freq1,freq2,lowcutfreq,gate,amp,pan,doneAction,amp2,oscType);
 
 	}
 
-	*robot {|att=0.01,rel=0.25,modFreq=1,modbw=0.5,bw=0.5,freq1=60,freq2=60,lowcutfreq=40,amp=1,t=1,tp=0,pan=0,doneAction=0,amp2=0.75,oscType="Pulse"|
+	*robot {|att=0.01,rel=0.25,modFreq=1,modbw=0.5,bw=0.5,freq1=60,freq2=60,lowcutfreq=40,amp=0.71,t=1,tp=0,pan=0,doneAction=0,amp2=0.53,oscType="Pulse"|
 		var sig,env, trig;
 
 		trig = Impulse.kr(t,tp.wrap(0,1));

@@ -1,6 +1,6 @@
-//written by Mixfuckedup
+//written by @mixfuckedup
 //sharper like snare
-//Part of CaosPercLib v1.2.3
+//Part of CaosPercLib v1.3.0
 
 CaosSnare2 : CaosEnv {
 
@@ -10,7 +10,7 @@ CaosSnare2 : CaosEnv {
 
 	}
 
-	*ar {|att=0.01,rel=0.35,iphase=0.01,bw=0.5,highcutfreq=4920,rq=0.95,gate=1,amp1=0.5,amp2=0.4,pan=0,doneAction=2|
+	*ar {|att=0.01,rel=0.35,iphase=0.01,bw=0.5,highcutfreq=4920,rq=0.95,gate=1,amp1=0.5451,amp2=0.4361,pan=0,doneAction=2|
 		var sna,env;
 
 		sna = this.signal(iphase,bw,highcutfreq,rq,amp1,amp2);
@@ -21,7 +21,7 @@ CaosSnare2 : CaosEnv {
 
 	}
 
-	ar {|att=0.01,rel=0.35,iphase=0.01,bw=0.5,highcutfreq=2920,rq=0.95,gate=1,amp1=0.5,amp2=0.4,pan=0,doneAction=2|
+	ar {|att=0.01,rel=0.35,iphase=0.01,bw=0.5,highcutfreq=2920,rq=0.95,gate=1,amp1=0.5451,amp2=0.4361,pan=0,doneAction=2|
 		var sna,env;
 
 		sna = this.signal(iphase,bw,highcutfreq,rq,amp1,amp2);

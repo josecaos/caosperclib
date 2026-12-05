@@ -1,7 +1,7 @@
-//written by @joseCao5
-//Pad of trippy ambience
-//Part of CaosPercLib 1.2.8
-CaosPad2 :CaosEnv {
+//written by @mixfuckedup
+//Trippy pad ambience
+//Part of CaosPercLib 1.3.0
+CaosPad2 : CaosEnv {
 
 	*new {
 
@@ -9,7 +9,7 @@ CaosPad2 :CaosEnv {
 
 	}
 
-	*ar {|att=0.5,rel=2,note=60,maxNote=60,fm=0.125,harm=1,gate=1,amp1=0.5,amp2=0.5,pan=0,doneAction=2|
+	*ar {|att=0.5,rel=2,note=60,maxNote=60,fm=0.125,harm=1,gate=1,amp1=9.65,amp2=9.65,pan=0,doneAction=2|
 		var sig,env;
 
 		sig = this.signal(att,rel,note,maxNote,fm,harm,gate,amp1,amp2);
@@ -20,7 +20,7 @@ CaosPad2 :CaosEnv {
 
 	}
 
-	ar {|att=0.5,rel=2,note=60,maxNote=60,fm=0.125,harm=1,gate=1,amp1=0.5,amp2=0.5,pan=0,doneAction=2|
+	ar {|att=0.5,rel=2,note=60,maxNote=60,fm=0.125,harm=1,gate=1,amp1=9.65,amp2=9.65,pan=0,doneAction=2|
 		var sig,env;
 
 		sig = this.signal(att,rel,note,maxNote,fm,harm,gate,amp1,amp2);
