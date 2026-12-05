@@ -7,6 +7,10 @@
 
 ### Changelog   
 
+- ## v1.3.1
+    - Bugfix: CaosGuitChords
+        - .robot method has duplicated envelope sending 0 value on trigger
+
 - ## v1.3.0
     - Timbre amplitude calibration
         - Normalize amplitude values for all classes

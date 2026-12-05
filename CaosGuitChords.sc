@@ -33,7 +33,6 @@ CaosGuitChords : CaosEnv {
 		sig = this.signal(chord,note,cutf,rq,amp);
 		env = this.envKR(att,rel,Impulse.kr(t,tp),doneAction);
 
-		env=EnvGen.kr(Env.perc(att,rel),Impulse.kr(t,tp),0)
 		^Pan2.ar(sig*env,pan);
 	}
 
