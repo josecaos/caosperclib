@@ -46,7 +46,7 @@ CaosKick : CaosEnv {
 		mod = Pulse.ar(modFreq, modbw,freq1,freq2).max(floor);
     	sig1 = SinOsc.ar(mod, 0, amps[0]);
     	sig2 = LFTri.ar(mod, 0, amps[1]);
-    	sig = LeakDC.ar(sig1 + sig2);
+    	sig = LeakDC.ar(sig1 + sig2 + Silent.ar(1));
     
     	^RHPF.ar(sig, lowcutfreq, 0.99);
 	}

@@ -5,9 +5,19 @@
 - Create documentation for all other classes
 - CaosKick
     - .robot method timbre differs from .ar method
+- CaosKick2
+    - Update arguments
+        - amp for amp1
 ---
 
 ### Changelog   
+
+- ## v1.3.2
+    - Apply CaosAmpCalibrator:
+        - CaosKick2
+    - Bugfix:
+        - CaosKick and CaosKick2 fails on 0 amplitude values
+            - Add Silent.ar(1) to signal
 
 - ## v1.3.1
     - Bugfix: CaosGuitChords

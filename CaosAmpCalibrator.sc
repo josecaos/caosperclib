@@ -9,7 +9,7 @@ CaosAmpCalibrator {
 	*initClass {
 		data = (
 			CaosKick: (cal: 0.72, trim: 1.0, robotTrim: 0.96),
-			CaosKick2: (cal: 0.71, trim: 1.0),
+			CaosKick2: (cal: 0.71, trim: 1.0, robotTrim: 0.72),
 			CaosSnare: (cal: 1.96, trim: 1.46),
 			CaosSnare2: (cal: 0.50, trim: 1.0),
 			CaosHats: (cal: 4.93, trim: 1.66),
