@@ -3,7 +3,7 @@
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
 - Create documentation for all other classes
-- CaosKick
+- CaosKick, CaosKick2:
     - .robot method timbre differs from .ar method
 - CaosKick2
     - Update arguments
@@ -11,6 +11,17 @@
 ---
 
 ### Changelog   
+
+- ## v1.3.3
+    - Apply CaosAmpCalibrator:
+        - CaosSnare
+        - CaosSnare2
+    - Timbre update:
+        - CaosSnare
+            - Group 3 harmonics to the snare fundamental tone
+        - CaosSnare2
+            - Unify timbre defaults
+            - Clean instance signal method code
 
 - ## v1.3.2
     - Apply CaosAmpCalibrator:
