@@ -8,18 +8,18 @@ CaosAmpCalibrator {
 
 	*initClass {
 		data = (
-			CaosKick: (cal: 0.737, trim: 1.0),
+			CaosKick: (cal: 0.72, trim: 1.0, robotTrim: 0.96),
 			CaosKick2: (cal: 0.71, trim: 1.0),
 			CaosSnare: (cal: 1.96, trim: 1.46),
 			CaosSnare2: (cal: 0.50, trim: 1.0),
 			CaosHats: (cal: 4.93, trim: 1.66),
-			CaosHats2: (cal: 3.14, trim: 1.0),
-			CaosBass: (cal: 0.88, trim: 1.0),
-			CaosBass2: (cal: 1.043, trim: 1.0),
-			CaosPad: (cal: 1.0, trim: 1.0),
+			CaosHats2: (cal: 2.80, trim: 1.0),
+			CaosBass: (cal: 0.89, trim: 1.0),
+			CaosBass2: (cal: 1.04, trim: 1.0),
+			CaosPad: (cal: 1.01, trim: 1.0),
 			CaosPad2: (cal: 17.3, trim: 1.0),
-			CaosChords: (cal: 0.25, trim: 1.0),
-			CaosGuitChords: (cal: 0.45, trim: 1.0)
+			CaosChords: (cal: 0.255, trim: 1.0),
+			CaosGuitChords: (cal: 0.38, trim: 1.0)
 		);
 	}
 

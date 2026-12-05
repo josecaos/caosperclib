@@ -3,6 +3,8 @@
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
 - Create documentation for all other classes
+- CaosKick
+    - .robot method timbre differs from .ar method
 ---
 
 ### Changelog   
@@ -10,6 +12,13 @@
 - ## v1.3.1
     - Bugfix: CaosGuitChords
         - .robot method has duplicated envelope sending 0 value on trigger
+    - CaosAmpCalibrator
+        - Apply calibrated values to amplification table
+    - Apply CaosAmpCalibrator:
+        - CaosKick 
+    - Test
+        - Add test file for amp calibration
+            - test-amp-calibration.scd
 
 - ## v1.3.0
     - Timbre amplitude calibration
