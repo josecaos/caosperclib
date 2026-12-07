@@ -52,9 +52,9 @@ CaosSnare : CaosEnv {
 			LFTri.ar(pitchEnv, 0, toneAmp) +
 			LFTri.ar(pitchEnv * 2, 0, toneAmp * 0.5) +
 			LFTri.ar(pitchEnv * 1.5, 0, toneAmp * 0.25) +
-			LFTri.ar(pitchEnv * 3, 0, toneAmp * 0.12)
+			Saw.ar(pitchEnv * 3, toneAmp * 0.12)
 		) * bodyEnv;
-		noise = Silent.ar(1) + PinkNoise.ar(amps[1]/1.5) + GrayNoise.ar(amps[1]/1.75);
+		noise = Silent.ar(1) + PinkNoise.ar(amps[1]/2) + GrayNoise.ar(amps[1]/2.25);
 		resNoise = HPF.ar(noise, pitchEnv * 2, 0.75, toneAmp);
 
 		^Limiter.ar(RHPF.ar(tone + noise + resNoise,highcutfreq,rq),0.9);

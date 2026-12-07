@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.0
+# CaosPercLib v1.3.3
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
