@@ -41,16 +41,18 @@ CaosHats : CaosEnv {
 		^Pan2.ar(hats*env,pan);
 	}
 
-
 	*signal {|highcutfreq,rq,amp1,amp2|
+		var sig;
 
-		^Limiter.ar(RHPF.ar(WhiteNoise.ar(amp1/2)*GrayNoise.ar(amp2/2),highcutfreq,rq),0.8);
+		sig = (WhiteNoise.ar(amp1/2)*GrayNoise.ar(amp2/2))+Silent.ar(1);
+
+		^Limiter.ar(RHPF.ar(sig,highcutfreq,rq),0.8);
 
 	}
 
 	signal {|highcutfreq,rq,amp1,amp2|
 
-		^Limiter.ar(RHPF.ar(WhiteNoise.ar(amp1/2)*GrayNoise.ar(amp2/2),highcutfreq,rq),0.8);
+		^this.class.signal(highcutfreq,rq,amp1,amp2);
 
 	}
 
