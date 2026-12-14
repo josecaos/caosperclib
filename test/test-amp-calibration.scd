@@ -96,6 +96,7 @@ p = ProxySpace.push(s.boot);
 ~snare = {CaosSnare.robot(amp1:1,amp2:0)};
 ~snare = {CaosSnare.robot(amp1:0,amp2:1)};
 ~snare = {CaosSnare.robot(amp1:1,amp2:1)};
+
 ~out = ~snare;
 ~out = 0;
 
@@ -133,3 +134,36 @@ p = ProxySpace.push;
 ~out = 0;
 
 p.pop;
+
+// CaosHats
+CaosAmpCalibrator.cal(\CaosHats);
+CaosAmpCalibrator.trim(\CaosHats);
+CaosAmpCalibrator.robotTrim(\CaosHats);
+
+s.boot;
+play{CaosHats.ar};
+play{CaosHats.ar(amp1:1,amp2:0)};
+play{CaosHats.ar(amp1:0,amp2:1)};
+play{CaosHats.ar(amp1:1,amp2:1)};
+play{CaosHats.ar(amp1:0,amp2:0)};
+
+play{CaosHats.new.ar};
+play{CaosHats.new.ar(amp1:1,amp2:0)};
+play{CaosHats.new.ar(amp1:0,amp2:1)};
+play{CaosHats.new.ar(amp1:1,amp2:1)};
+play{CaosHats.new.ar(amp1:0,amp2:0)};
+
+p = ProxySpace.push;
+
+~out.play;
+
+~snare = {CaosHats.robot};
+~snare = {CaosHats.robot(amp:1,amp2:0)};
+~snare = {CaosHats.robot(amp:0,amp2:1)};
+~snare = {CaosHats.robot(amp:1,amp2:1)};
+
+~out = ~snare;
+~out = 0;
+
+p.pop;
+

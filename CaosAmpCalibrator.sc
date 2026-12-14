@@ -10,8 +10,8 @@ CaosAmpCalibrator {
 		data = (
 			CaosKick: (cal: 0.72, trim: 1.0, robotTrim: 0.96),
 			CaosKick2: (cal: 0.71, trim: 1.0, robotTrim: 0.72),
-			CaosSnare: (cal: 1.96, trim: 1.23, robotTrim: 1.18),
-			CaosSnare2: (cal: 0.50, trim: 1.52, robotTrim: 0.97),
+			CaosSnare: (cal: 1.96, trim: 1.32, robotTrim: 1.15),
+			CaosSnare2: (cal: 0.50, trim: 2.10, robotTrim: 1.42),
 			CaosHats: (cal: 4.93, trim: 1.66),
 			CaosHats2: (cal: 2.80, trim: 1.0),
 			CaosBass: (cal: 0.89, trim: 1.0),

@@ -10,10 +10,10 @@ CaosSnare2 : CaosEnv {
 
 	}
 
-	*ar {|att=0.01,rel=0.25,iphase=0.01,bw=0.5,highcutfreq=220,rq=0.5,gate=1,amp1=1,amp2=0.65,pan=0,doneAction=2|
+	*ar {|att=0.01,rel=0.18,iphase=0.01,bw=0.5,highcutfreq=120,rq=0.5,gate=1,amp1=1,amp2=0.65,pan=0,doneAction=2,balance=0.6|
 		var sna,env;
 
-		sna = this.signal(iphase,bw,highcutfreq,rq,amp1,amp2);
+		sna = this.signal(iphase,bw,highcutfreq,rq,amp1,amp2,balance);
 		sna = this.comp(sna,0.4,0.39,0.7);
 		env = this.envKR(att,rel,gate,doneAction);
 
@@ -21,40 +21,46 @@ CaosSnare2 : CaosEnv {
 
 	}
 
-	ar {|att=0.01,rel=0.25,iphase=0.01,bw=0.5,highcutfreq=220,rq=0.5,gate=1,amp1=1,amp2=0.65,pan=0,doneAction=2|
-		^this.class.ar(att,rel,iphase,bw,highcutfreq,rq,gate,amp1,amp2,pan,doneAction);
+	ar {|att=0.01,rel=0.18,iphase=0.01,bw=0.5,highcutfreq=120,rq=0.5,gate=1,amp1=1,amp2=0.65,pan=0,doneAction=2,balance=0.6|
+		^this.class.ar(att,rel,iphase,bw,highcutfreq,rq,gate,amp1,amp2,pan,doneAction,balance);
 
 	}
 
-	*robot {|att=0.01,rel=0.25,iphase=0.01,bw=0.5,highcutfreq=220,rq=0.5,amp1=1,amp2=0.65,t=1,tp=0,pan=0,doneAction=0|
-		var sna,env,amps;
+	*robot {|att=0.01,rel=0.25,iphase=0.01,bw=0.5,highcutfreq=220,rq=0.5,amp1=1,amp2=0.65,t=1,tp=0,pan=0,doneAction=0,balance=0.6|
+		var sna,env,trig;
 
-		amps = CaosAmpCalibrator.amps(this, amp1, amp2);
-		sna=Limiter.ar(RHPF.ar(Silent.ar(1) + PinkNoise.ar(amps[0])+
-			LFPulse.ar(Mix(220,480,1125,2220,4218),iphase,bw,amps[1]/4)+
-			GrayNoise.ar(amps[0]/1.5),highcutfreq,rq),0.7);
-		sna = CompanderD.ar(sna,0.4,0.39,0.7);
-		env = this.envKR(att,rel,Impulse.kr(t,tp),doneAction);
+		trig = Impulse.kr(t,tp);
+		sna = this.signalRobot(iphase,bw,highcutfreq,rq,amp1,amp2,balance);
+		sna = this.comp(sna,0.4,0.39,0.7);
+		env = this.envKR(att,rel,trig,doneAction);
 
 		^Pan2.ar(sna*env,pan) * CaosAmpCalibrator.robotTrim(this);
 
 	}
 
-	*signal {|iphase,bw,highcutfreq,rq,amp1,amp2|
-		var amps, tones;
+	*signalRobot {|iphase,bw,highcutfreq,rq,amp1,amp2,balance|
 
-		amps = CaosAmpCalibrator.amps(this, amp1, amp2);
-		tones = LFPulse.ar([120,240,480], iphase, bw, amps[0]/4 * [1, 0.5, 0.25]).sum;
-
-		^Limiter.ar(RHPF.ar(Silent.ar(1) + BrownNoise.ar(amps[1])+
-			tones +
-			WhiteNoise.ar(amps[1]),highcutfreq,rq),0.75);
+		^this.signal(iphase,bw,highcutfreq,rq,amp1,amp2,balance);
 
 	}
 
-	signal {|iphase,bw,highcutfreq,rq,amp1,amp2|
+	*signal {|iphase,bw,highcutfreq,rq,amp1,amp2,balance|
+		var amps, tones, air, wood, bal;
 
-		^this.class.signal(iphase,bw,highcutfreq,rq,amp1,amp2);
+		amps = CaosAmpCalibrator.amps(this, amp1, amp2);
+		bal = balance.clip(0,1);
+		tones = LFPulse.ar([120,240,480], iphase, bw, amps[0]/4 * [1, 0.5, 0.25]).sum;
+		air = WhiteNoise.ar(amps[1] * (1 - bal)) + Silent.ar(1);
+		wood = Resonz.ar(WhiteNoise.ar(amps[1] * bal) + Silent.ar(1), 2600, 0.15) * 1.33;
+
+		^Limiter.ar(RHPF.ar(Silent.ar(1) + BrownNoise.ar(amps[1])+
+			tones + air + wood,highcutfreq,rq),0.75);
+
+	}
+
+	signal {|iphase,bw,highcutfreq,rq,amp1,amp2,balance|
+
+		^this.class.signal(iphase,bw,highcutfreq,rq,amp1,amp2,balance);
 
 	}
 

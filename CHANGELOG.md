@@ -1,16 +1,24 @@
-# CaosPercLib v1.3.3
+# CaosPercLib v1.3.4
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
 - Create documentation for all other classes
-- CaosKick, CaosKick2:
-    - .robot method timbre differs from .ar method
 - CaosKick2
     - Update arguments
         - amp for amp1
 ---
 
 ### Changelog   
+
+- ## v1.3.4
+    <!-- - Apply CasoAmpCalibrator
+        - CaosHats -->
+    - Update timbre
+        - CaosSnare
+            - .signalRobot
+        - CaosSnare2
+            - .balance
+            - .signalRobot
 
 - ## v1.3.3
     - Apply CaosAmpCalibrator:
