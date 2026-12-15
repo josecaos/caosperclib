@@ -205,3 +205,69 @@ p = ProxySpace.push;
 
 p.pop;
 
+// CaosBass
+CaosAmpCalibrator.cal(\CaosBass);
+CaosAmpCalibrator.trim(\CaosBass);
+CaosAmpCalibrator.robotTrim(\CaosBass);
+
+s.boot;
+play{CaosBass.ar};
+play{CaosBass.ar};
+play{CaosBass.ar(amp1:1,amp2:0)};
+play{CaosBass.ar(amp1:0,amp2:1)};
+play{CaosBass.ar(amp1:1,amp2:1)};
+play{CaosBass.ar(amp1:0,amp2:0)};
+
+play{CaosBass.new.ar};
+play{CaosBass.new.ar(amp1:1,amp2:0)};
+play{CaosBass.new.ar(amp1:0,amp2:1)};
+play{CaosBass.new.ar(amp1:1,amp2:1)};
+play{CaosBass.new.ar(amp1:0,amp2:0)};
+
+p = ProxySpace.push;
+
+~out.play;
+
+~bass = {CaosBass.robot};
+~bass = {CaosBass.robot(amp1:1,amp2:0)};
+~bass = {CaosBass.robot(amp1:0,amp2:1)};
+~bass = {CaosBass.robot(amp1:1,amp2:1)};
+
+~out = ~bass;
+~out = 0;
+
+p.pop;
+
+// CaosBass2
+CaosAmpCalibrator.cal(\CaosBass2);
+CaosAmpCalibrator.trim(\CaosBass2);
+CaosAmpCalibrator.robotTrim(\CaosBass2);
+
+s.boot;
+play{CaosBass2.ar};
+play{CaosBass2.ar};
+play{CaosBass2.ar(amp1:1,amp2:0)};
+play{CaosBass2.ar(amp1:0,amp2:1)};
+play{CaosBass2.ar(amp1:1,amp2:1)};
+play{CaosBass2.ar(amp1:0,amp2:0)};
+
+play{CaosBass2.new.ar};
+play{CaosBass2.new.ar(amp1:1,amp2:0)};
+play{CaosBass2.new.ar(amp1:0,amp2:1)};
+play{CaosBass2.new.ar(amp1:1,amp2:1)};
+play{CaosBass2.new.ar(amp1:0,amp2:0)};
+
+p = ProxySpace.push;
+
+~out.play;
+
+~bass = {CaosBass2.robot};
+~bass = {CaosBass2.robot(amp1:1,amp2:0)};
+~bass = {CaosBass2.robot(amp1:0,amp2:1)};
+~bass = {CaosBass2.robot(amp1:1,amp2:1)};
+
+~out = ~bass;
+~out = 0;
+
+p.pop;
+

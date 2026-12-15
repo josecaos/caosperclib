@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.5
+# CaosPercLib v1.3.6
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
@@ -10,6 +10,12 @@
 
 ### Changelog   
 
+
+- ## v1.3.6
+    - Apply CaosAmpCalibrator:
+        - CaosBass
+        - CaosBass2
+            - Add .robotSignal for filter sync fix     
 
 - ## v1.3.5
     - Apply CaosAmpCalibrator:

@@ -1,6 +1,6 @@
 //written by @mixfuckedup
 // Calibration data for CaosPercLib instruments
-//Part of CaosPercLib v1.3.0
+//Part of CaosPercLib v1.3.6
 
 CaosAmpCalibrator {
 
@@ -14,8 +14,8 @@ CaosAmpCalibrator {
 			CaosSnare2: (cal: 0.50, trim: 2.10, robotTrim: 1.42),
 			CaosHats: (cal: 4.93, trim: 1.79, robotTrim: 1.14),
 			CaosHats2: (cal: 2.80, trim: 1.37, robotTrim: 1.37),
-			CaosBass: (cal: 0.89, trim: 1.0),
-			CaosBass2: (cal: 1.04, trim: 1.0),
+			CaosBass: (cal: 0.89, trim: 1.0, robotTrim: 1.63),
+			CaosBass2: (cal: 1.04, trim: 1.0, robotTrim: 0.52),
 			CaosPad: (cal: 1.01, trim: 1.0),
 			CaosPad2: (cal: 17.3, trim: 1.0),
 			CaosChords: (cal: 0.255, trim: 1.0),
