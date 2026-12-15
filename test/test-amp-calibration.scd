@@ -80,7 +80,7 @@ play{CaosSnare.ar(amp1:0,amp2:0)};
 
 a = Array.series(101,0,0.01);
 b = Array.series(320,36,1);
-play{CaosSnare.ar(amp1:a.choose.postcln,amp2:a.choose.postcln,fund:b.choose.postcln)};
+play{CaosSnare.ar(amp1:a.choose,amp2:a.choose.postcln,fund:b.choose.postcln)};
 
 play{CaosSnare.new.ar};
 play{CaosSnare.new.ar(amp1:1,amp2:0)};
@@ -131,9 +131,9 @@ p = ProxySpace.push;
 ~out.play;
 
 ~snare = {CaosSnare2.robot};
-~snare = {CaosSnare2.robot(amp:1,amp2:0)};
-~snare = {CaosSnare2.robot(amp:0,amp2:1)};
-~snare = {CaosSnare2.robot(amp:1,amp2:1)};
+~snare = {CaosSnare2.robot(amp1:1,amp2:0)};
+~snare = {CaosSnare2.robot(amp1:0,amp2:1)};
+~snare = {CaosSnare2.robot(amp1:1,amp2:1)};
 
 ~out = ~snare;
 ~out = 0;
@@ -304,22 +304,96 @@ p = ProxySpace.push(s.boot);
 
 p.pop;
 
-// CaosPad
+// CaosPad2
 CaosAmpCalibrator.cal(\CaosPad2);
 CaosAmpCalibrator.trim(\CaosPad2);
 CaosAmpCalibrator.robotTrim(\CaosPad2);
 
 s.boot;
 play{CaosPad2.ar};
+play{CaosPad2.ar(0.5,4)};
+play{CaosPad2.ar(0.5,4,36,74)};
+play{CaosPad2.ar(0.5,4,36,74,2)};
+play{CaosPad2.ar(0.5,4,36,74,2,mix:1)};
+play{CaosPad2.ar(0.5,4,60,64,mix:0)};
 
-
-play{CaosPad.new.ar};
+play{CaosPad2.new.ar};
 
 p = ProxySpace.push(s.boot);
 
 ~out.play;
 
-~pad = {CaosPad.robot};
+~pad = {CaosPad2.robot(t:1)};
+
+~out = ~pad;
+~out = 0;
+
+p.pop;
+
+// CaosChords
+CaosAmpCalibrator.cal(\CaosChords);
+CaosAmpCalibrator.trim(\CaosChords);
+CaosAmpCalibrator.robotTrim(\CaosChords);
+
+s.boot;
+play{CaosChords.ar};
+
+play{CaosChords.new.ar};
+
+p = ProxySpace.push(s.boot);
+
+~out.play;
+
+~pad = {CaosChords.robot(att:0.01,t:1)};
+~pad = {CaosChords.robot('m',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('m7',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('mmaj7',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('M',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('M7',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('Mmaj7',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('5dim7',0.01,0.25,t:4)};
+~pad = {CaosChords.robot('5aug7',0.01,0.25,t:4)};
+
+~out = ~pad;
+~out = 0;
+
+p.pop;
+
+// CaosGuitChords
+CaosAmpCalibrator.cal(\CaosGuitChords);
+CaosAmpCalibrator.trim(\CaosGuitChords);
+CaosAmpCalibrator.robotTrim(\CaosGuitChords);
+
+s.boot;
+play{CaosGuitChords.ar};
+play{CaosGuitChords.ar(cutf:8620,swipe:0)};
+play{CaosGuitChords.ar(att:0.01,rel:2,cutf:8620,swipe:0.125,swipeDir:1)};
+play{CaosGuitChords.ar(att:0.01,rel:2,cutf:8620,swipe:0.25,swipeDir:-1)};
+
+play{CaosGuitChords.new.ar};
+
+play{CaosGuitChords.robot()};
+
+p = ProxySpace.push(s.boot);
+
+~out.play;
+
+r = Scale.locrian.degrees + 48;
+t = 2;
+
+~pad = {CaosGuitChords.robot(att:0.01,t:1)};
+~pad = {CaosGuitChords.robot('m',1,4,r,t:0.25)};
+~pad = {CaosGuitChords.robot('m',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('m7',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('mmaj7',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('m9',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('m9m',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('M',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('M7',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('Mmaj7',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('M9',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('M9m',0.01,0.25,r,t:t)};
+~pad = {CaosGuitChords.robot('M9m',0.01,0.25,r,12000,0.15,1,0.125,1,t:t)};
 
 ~out = ~pad;
 ~out = 0;

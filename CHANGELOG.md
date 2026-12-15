@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.8
+# CaosPercLib v1.3.9
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
@@ -10,6 +10,13 @@
 
 ### Changelog   
 
+- ## v1.3.9
+    - Apply CaosAmpCalibrator:
+        - CaosChords
+        - CaosGuitChords
+    - CaosGuitChords
+        - Implement swipe and swipeDir
+            - Plays chord notes with a delay as a pick swipping
 
 - ## v1.3.8
     - Apply CaosAmpCalibrator:
