@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.6
+# CaosPercLib v1.3.7
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
@@ -10,6 +10,11 @@
 
 ### Changelog   
 
+
+- ## v1.3.7
+    - Apply CaosAmpCalibrator:
+        - CaosPad
+        - CaosPad2
 
 - ## v1.3.6
     - Apply CaosAmpCalibrator:

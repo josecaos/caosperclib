@@ -212,7 +212,6 @@ CaosAmpCalibrator.robotTrim(\CaosBass);
 
 s.boot;
 play{CaosBass.ar};
-play{CaosBass.ar};
 play{CaosBass.ar(amp1:1,amp2:0)};
 play{CaosBass.ar(amp1:0,amp2:1)};
 play{CaosBass.ar(amp1:1,amp2:1)};
@@ -244,7 +243,7 @@ CaosAmpCalibrator.trim(\CaosBass2);
 CaosAmpCalibrator.robotTrim(\CaosBass2);
 
 s.boot;
-play{CaosBass2.ar};
+play{CaosBass.ar};
 play{CaosBass2.ar};
 play{CaosBass2.ar(amp1:1,amp2:0)};
 play{CaosBass2.ar(amp1:0,amp2:1)};
@@ -262,11 +261,45 @@ p = ProxySpace.push;
 ~out.play;
 
 ~bass = {CaosBass2.robot};
+~bass = {CaosBass2.robot(0.01,2,filtime:8)};
 ~bass = {CaosBass2.robot(amp1:1,amp2:0)};
 ~bass = {CaosBass2.robot(amp1:0,amp2:1)};
 ~bass = {CaosBass2.robot(amp1:1,amp2:1)};
 
 ~out = ~bass;
+~out = 0;
+
+p.pop;
+
+// CaosPad
+CaosAmpCalibrator.cal(\CaosPad);
+CaosAmpCalibrator.trim(\CaosPad);
+CaosAmpCalibrator.robotTrim(\CaosPad);
+
+s.boot;
+play{CaosPad.ar};
+play{CaosPad.ar('sin')};
+play{CaosPad.ar('tri')};
+play{CaosPad.ar('pulse')};
+play{CaosPad.ar('tri',0.01,1,Scale.dorian.degrees.choose+48,semi:Array.series(12,0,1).choose,harm:Array.series(6,0.1).choose)};
+play{CaosPad.robot('sin',0.01,1,Scale.dorian.degrees.choose+48,semi:Array.series(12,0,1).choose,harm:Array.series(6,0.1).choose)};
+
+
+play{CaosPad.new.ar};
+play{CaosPad.ar('tri',0.01,1,Scale.dorian.degrees.choose+48,semi:Array.series(12,0,1).choose,harm:Array.series(6,0.1).choose)};
+play{CaosPad.robot('sin',0.01,1,Scale.dorian.degrees.choose+48,semi:Array.series(12,0,1).choose,harm:Array.series(6,0.1).choose)};
+
+p = ProxySpace.push(s.boot);
+
+~out.play;
+
+~pad = {CaosPad.robot};
+~pad = {CaosPad.robot('pulse',0.01,1,Scale.dorian.degrees.choose+48,semi:3,harm:0,t:2)};
+~pad = {CaosPad.robot('tri',1,4,Scale.minor.degrees.choose+36,semi:7,harm:0,t:0.5)};
+~pad = {CaosPad.robot('pulse',1,4,Scale.minor.degrees.choose+36,semi:3,harm:1,t:0.5)};
+~pad = {CaosPad.robot('pulse',1,4,36,semi:0,harm:2,t:0.5)};
+~pad = {CaosPad.robot(amp:0.25)};
+~out = ~pad;
 ~out = 0;
 
 p.pop;
