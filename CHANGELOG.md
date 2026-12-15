@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.4
+# CaosPercLib v1.3.5
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
@@ -10,15 +10,22 @@
 
 ### Changelog   
 
+
+- ## v1.3.5
+    - Apply CaosAmpCalibrator:
+        - CaosHats
+        - CaosHats2
+    - Bugfix:
+        - If amp1 / amp2 has 0 amp value, both sound sient
+
 - ## v1.3.4
-    <!-- - Apply CasoAmpCalibrator
-        - CaosHats -->
     - Update timbre
         - CaosSnare
             - .signalRobot
         - CaosSnare2
             - .balance
             - .signalRobot
+        - Recalibrations for snares
 
 - ## v1.3.3
     - Apply CaosAmpCalibrator:

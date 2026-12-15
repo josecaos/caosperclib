@@ -114,6 +114,11 @@ play{CaosSnare2.ar(amp1:1,amp2:0)};
 play{CaosSnare2.ar(amp1:0,amp2:1)};
 play{CaosSnare2.ar(amp1:1,amp2:1)};
 play{CaosSnare2.ar(amp1:0,amp2:0)};
+play{CaosSnare2.ar(amp1:1,amp2:0.5,balance:1)};
+play{CaosSnare2.ar(amp1:1,amp2:0.5,balance:0.01)};
+play{CaosSnare2.ar(amp1:0.5,amp2:1,balance:1)};
+play{CaosSnare2.ar(amp1:1,amp2:0.5,balance:0.01)};
+
 
 play{CaosSnare2.new.ar};
 play{CaosSnare2.new.ar(amp1:1,amp2:0)};
@@ -157,12 +162,45 @@ p = ProxySpace.push;
 
 ~out.play;
 
-~snare = {CaosHats.robot};
-~snare = {CaosHats.robot(amp:1,amp2:0)};
-~snare = {CaosHats.robot(amp:0,amp2:1)};
-~snare = {CaosHats.robot(amp:1,amp2:1)};
+~hats = {CaosHats.robot};
+~hats = {CaosHats.robot(amp1:1,amp2:0)};
+~hats = {CaosHats.robot(amp1:0,amp2:1)};
+~hats = {CaosHats.robot(amp1:1,amp2:1)};
 
-~out = ~snare;
+~out = ~hats;
+~out = 0;
+
+p.pop;
+
+// CaosHats2
+CaosAmpCalibrator.cal(\CaosHats2);
+CaosAmpCalibrator.trim(\CaosHats2);
+CaosAmpCalibrator.robotTrim(\CaosHats2);
+
+s.boot;
+play{CaosHats.ar};
+play{CaosHats2.ar};
+play{CaosHats2.ar(amp1:1,amp2:0)};
+play{CaosHats2.ar(amp1:0,amp2:1)};
+play{CaosHats2.ar(amp1:1,amp2:1)};
+play{CaosHats2.ar(amp1:0,amp2:0)};
+
+play{CaosHats2.new.ar};
+play{CaosHats2.new.ar(amp1:1,amp2:0)};
+play{CaosHats2.new.ar(amp1:0,amp2:1)};
+play{CaosHats2.new.ar(amp1:1,amp2:1)};
+play{CaosHats2.new.ar(amp1:0,amp2:0)};
+
+p = ProxySpace.push;
+
+~out.play;
+
+~hats = {CaosHats2.robot};
+~hats = {CaosHats2.robot(amp1:1,amp2:0)};
+~hats = {CaosHats2.robot(amp1:0,amp2:1)};
+~hats = {CaosHats2.robot(amp1:1,amp2:1)};
+
+~out = ~hats;
 ~out = 0;
 
 p.pop;
