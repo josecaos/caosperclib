@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.0
+# CaosPercLib v1.3.9
 
 ### CaosPercLib is a Collection of percussion Classes for SuperCollider.
 
@@ -64,6 +64,14 @@
     {CaosKick.customSignal(x,0.01,1)}.play
     ```
 ---------
-#### Reference to Default [Timbres](test/timbres.scd)
+
+#### Get to know all methods and variables by class
+  - CaosKick.browse;
+  - CaosPad2.browse;
+  - CaosGuitChords.browse;
+  - ...
+
+
+#### Reference to Default [Timbres](test/test-amp-calibration.scd)
 
 #### CaosPercLib also has a sequencer: [CaosBox](https://github.com/josecaos/caosbox)
