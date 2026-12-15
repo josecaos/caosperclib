@@ -1,4 +1,4 @@
-# CaosPercLib v1.3.7
+# CaosPercLib v1.3.8
 
 ### TODOs:
 - Update CaosKick and CaosKick2 Documentation
@@ -11,10 +11,20 @@
 ### Changelog   
 
 
+- ## v1.3.8
+    - Apply CaosAmpCalibrator:
+        - CaosPad
+            - Update signal
+                - New argument: mix
+                    - Mixes between modes: Blip - Blip FM
+
 - ## v1.3.7
     - Apply CaosAmpCalibrator:
         - CaosPad
-        - CaosPad2
+            - Update signal
+                - Fix Wave mix
+                - New harm argument
+                    - 0 - 4 steps adds octaves and fifths layers
 
 - ## v1.3.6
     - Apply CaosAmpCalibrator:

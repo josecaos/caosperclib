@@ -304,3 +304,25 @@ p = ProxySpace.push(s.boot);
 
 p.pop;
 
+// CaosPad
+CaosAmpCalibrator.cal(\CaosPad2);
+CaosAmpCalibrator.trim(\CaosPad2);
+CaosAmpCalibrator.robotTrim(\CaosPad2);
+
+s.boot;
+play{CaosPad2.ar};
+
+
+play{CaosPad.new.ar};
+
+p = ProxySpace.push(s.boot);
+
+~out.play;
+
+~pad = {CaosPad.robot};
+
+~out = ~pad;
+~out = 0;
+
+p.pop;
+

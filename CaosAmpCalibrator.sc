@@ -17,7 +17,7 @@ CaosAmpCalibrator {
 			CaosBass: (cal: 0.89, trim: 1.0, robotTrim: 1.63),
 			CaosBass2: (cal: 1.04, trim: 1.0, robotTrim: 0.52),
 			CaosPad: (cal: 1.01, trim: 0.61, robotTrim: 0.61),
-			CaosPad2: (cal: 17.3, trim: 1.0),
+			CaosPad2: (cal: 17.3, trim: 0.075, robotTrim: 0.075),
 			CaosChords: (cal: 0.255, trim: 1.0),
 			CaosGuitChords: (cal: 0.38, trim: 1.0)
 		);
